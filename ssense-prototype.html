@@ -20,20 +20,23 @@ button{font-family:inherit;cursor:pointer;background:none;border:none;color:inhe
 
 /* header */
 header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:50}
-.nav{display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:64px}
-.nav-left,.nav-right{display:flex;gap:28px;align-items:center}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:24px;padding:0 48px;min-height:64px}
+.nav-left,.nav-right{display:flex;gap:22px;align-items:center;flex-wrap:wrap;min-width:0}
+.nav-right{justify-content:flex-end}
+.nav a{white-space:nowrap}
 .nav a{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:6px 0;border-bottom:2px solid transparent}
 .nav a:hover{border-bottom-color:var(--ink)}
 .nav a.sale{color:var(--wine)}
 .nav a.active{border-bottom-color:var(--ink)}
-.logo{font-size:22px;font-weight:800;letter-spacing:.18em;position:absolute;left:50%;transform:translateX(-50%)}
+.logo{font-size:22px;font-weight:800;letter-spacing:.18em;text-align:center;white-space:nowrap}
 
 /* hero */
 .hero{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:48px}
 .hero-panel{aspect-ratio:4/5;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:40px;color:#fff}
 .hero-panel.a{background:linear-gradient(160deg,#2b2b2e 0%,#111113 55%,#3a3a3e 100%)}
 .hero-panel.b{background:linear-gradient(200deg,#7A1226 0%,#4d0b18 60%,#2a060d 100%)}
-.hero-panel::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 75% 20%,rgba(255,255,255,.18),transparent 55%)}
+.hero-panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-panel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 40%,rgba(0,0,0,.62) 100%)}
 .hero-panel .kicker{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.8;position:relative;z-index:1}
 .hero-panel h1{font-size:56px;line-height:1.02;font-weight:800;letter-spacing:-.02em;margin:12px 0 16px;position:relative;z-index:1}
 .hero-panel p{max-width:340px;opacity:.85;position:relative;z-index:1}
@@ -83,9 +86,11 @@ select{font-family:inherit;font-size:12px;font-weight:600;border:1px solid #ccc;
 .card{cursor:pointer}
 .card-img{aspect-ratio:3/4;background:var(--bg);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:transform .35s ease}
 .card:hover .card-img{transform:scale(.995)}
+.card-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.card:hover .card-img img{transform:scale(1.04)}
 .card-img .glyph{font-size:64px;font-weight:800;letter-spacing:-.03em;color:rgba(17,17,17,.14);transition:transform .4s ease}
 .card:hover .glyph{transform:scale(1.08)}
-.card-img .tag{position:absolute;top:14px;left:14px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:#fff;padding:4px 8px}
+.card-img .tag{z-index:2;position:absolute;top:14px;left:14px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:#fff;padding:4px 8px}
 .card-img .tag.sale-tag{color:var(--wine)}
 .heart{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;color:#999;opacity:0;transition:opacity .2s;z-index:2}
 .card:hover .heart,.heart.on{opacity:1}
@@ -130,7 +135,8 @@ footer a:hover{text-decoration:underline;text-underline-offset:3px}
 .live:hover{background:var(--wine)}
 .toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:13px 24px;font-size:12px;font-weight:600;transition:transform .3s ease;z-index:70}
 .toast.show{transform:translate(-50%,0)}
-@media(max-width:900px){.hero{grid-template-columns:1fr}.listing{grid-template-columns:1fr}.filters{position:static}.grid{grid-template-columns:repeat(2,1fr)}.designer-cols{columns:2}footer{grid-template-columns:1fr 1fr}.nav{padding:0 20px}.nav-left,.nav-right{gap:14px}.hero,.section,.listing{padding-left:20px;padding-right:20px}}
+@media(max-width:1200px){.nav{padding:10px 24px;column-gap:16px}.nav-left,.nav-right{gap:14px}.nav a{font-size:10px;letter-spacing:.05em}.logo{font-size:18px}}
+@media(max-width:900px){.nav{grid-template-columns:1fr auto}.nav-right{display:none}.hero{grid-template-columns:1fr}.listing{grid-template-columns:1fr}.filters{position:static}.grid{grid-template-columns:repeat(2,1fr)}.designer-cols{columns:2}footer{grid-template-columns:1fr 1fr}.hero,.section,.listing{padding-left:20px;padding-right:20px}}
 </style>
 </head>
 <body>
@@ -158,20 +164,20 @@ footer a:hover{text-decoration:underline;text-underline-offset:3px}
 </header>
 
 <section class="hero">
-  <div class="hero-panel a">
+  <div class="hero-panel a"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1200&q=80&auto=format&fit=crop" alt="Fashion editorial" onerror="this.remove()">
     <div class="kicker">Fall / Winter — New Season</div>
     <h1>Find it<br>faster.</h1>
     <p>A simplified category hierarchy, rebuilt from card-sorting evidence — fewer layers between you and the piece.</p>
     <span><a class="cta" onclick="setGender('Women')">Shop Womenswear →</a></span>
   </div>
-  <div class="hero-panel b">
+  <div class="hero-panel b"><img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1200&q=80&auto=format&fit=crop" alt="Fashion editorial" onerror="this.remove()">
     <div class="kicker">Sale — Up to 60% Off</div>
     <h1>Last<br>chance.</h1>
     <p>Designer pieces at final prices, filterable by designer, colour, and size in one place.</p>
     <span><a class="cta" onclick="toggleSale()">Shop Sale →</a></span>
   </div>
 </section>
-<div class="hero-caption"><span>Editorial — Concept imagery</span><span>IA Redesign v2</span></div>
+<div class="hero-caption"><span>Editorial — Demo imagery via Unsplash</span><span>IA Redesign v2</span></div>
 
 <div class="section" id="listing">
   <div class="section-head">
@@ -231,31 +237,31 @@ footer a:hover{text-decoration:underline;text-underline-offset:3px}
   <div><h5>About</h5><a href="#listing">The Redesign</a><a onclick="toast('Research summary is at the bottom of this page')">Research</a><a href="index.html">← Back to Portfolio</a></div>
   <div><h5>Help</h5><a onclick="toast('Concept only')">Shipping</a><a onclick="toast('Concept only')">Returns</a><a onclick="toast('Concept only')">Contact</a></div>
 </footer>
-<div class="legal"><span>© Concept prototype by Hai Jiang — CCT380</span><span>Demo product data</span></div>
+<div class="legal"><span>© Concept prototype by Hai Jiang — CCT380</span><span>Demo product data · Images: Unsplash</span></div>
 
 <button class="live" onclick="toast('Live Assistance — concept only')">● Live Assistance</button>
 <div class="toast" id="toast"></div>
 
 <script>
 const PRODUCTS=[
- {id:1,brand:"Acne Studios",name:"Relaxed Wool Coat",cat:"Coats",color:"Black",hex:"#1a1a1a",sizes:["XS","S","M","L"],price:980,was:1400,gender:"Women",glyph:"A"},
- {id:2,brand:"Maison Margiela",name:"Tabi Leather Boots",cat:"Shoes",color:"Black",hex:"#1a1a1a",sizes:["37","38","39","40"],price:1120,was:null,gender:"Women",glyph:"M"},
- {id:3,brand:"Jil Sander",name:"Structured Leather Tote",cat:"Bags",color:"Beige",hex:"#D8C7AE",sizes:["One Size"],price:1450,was:1850,gender:"Women",glyph:"J"},
- {id:4,brand:"Lemaire",name:"Twisted Seam Trousers",cat:"Trousers",color:"Brown",hex:"#6B4A2F",sizes:["XS","S","M"],price:595,was:null,gender:"Women",glyph:"L"},
- {id:5,brand:"Toteme",name:"Scarf Wool Jacket",cat:"Coats",color:"Grey",hex:"#9A9A98",sizes:["S","M","L"],price:890,was:1190,gender:"Women",glyph:"T"},
- {id:6,brand:"Comme des Garçons",name:"Asymmetric Knit Sweater",cat:"Knitwear",color:"Red",hex:"#7A1226",sizes:["S","M"],price:720,was:null,gender:"Women",glyph:"C"},
- {id:7,brand:"Issey Miyake",name:"Pleated Midi Dress",cat:"Dresses",color:"White",hex:"#EDEDE8",sizes:["XS","S","M"],price:835,was:1045,gender:"Women",glyph:"I"},
- {id:8,brand:"Rick Owens",name:"Draped Jersey Top",cat:"Tops",color:"Black",hex:"#1a1a1a",sizes:["XS","S","M","L"],price:460,was:null,gender:"Women",glyph:"R"},
- {id:9,brand:"Bottega Veneta",name:"Intrecciato Shoulder Bag",cat:"Bags",color:"Brown",hex:"#6B4A2F",sizes:["One Size"],price:2400,was:null,gender:"Women",glyph:"B"},
- {id:10,brand:"Dries Van Noten",name:"Printed Silk Shirt",cat:"Tops",color:"Blue",hex:"#33526E",sizes:["S","M","L"],price:640,was:850,gender:"Women",glyph:"D"},
- {id:11,brand:"Our Legacy",name:"Straight-Leg Jeans",cat:"Denim",color:"Blue",hex:"#33526E",sizes:["28","30","32","34"],price:420,was:null,gender:"Men",glyph:"O"},
- {id:12,brand:"Acne Studios",name:"Logo Patch Hoodie",cat:"Knitwear",color:"Grey",hex:"#9A9A98",sizes:["S","M","L","XL"],price:380,was:480,gender:"Men",glyph:"A"},
- {id:13,brand:"Maison Margiela",name:"Replica Sneakers",cat:"Shoes",color:"White",hex:"#EDEDE8",sizes:["41","42","43","44"],price:670,was:null,gender:"Men",glyph:"M"},
- {id:14,brand:"Lemaire",name:"Wool Overshirt",cat:"Tops",color:"Brown",hex:"#6B4A2F",sizes:["S","M","L"],price:720,was:900,gender:"Men",glyph:"L"},
- {id:15,brand:"Rick Owens",name:"Cargo Wide Trousers",cat:"Trousers",color:"Black",hex:"#1a1a1a",sizes:["30","32","34"],price:890,was:null,gender:"Men",glyph:"R"},
- {id:16,brand:"Jil Sander",name:"Tailored Wool Blazer",cat:"Coats",color:"Black",hex:"#1a1a1a",sizes:["46","48","50"],price:1680,was:2100,gender:"Men",glyph:"J"},
- {id:17,brand:"Comme des Garçons",name:"Heart Logo T-Shirt",cat:"Tops",color:"White",hex:"#EDEDE8",sizes:["S","M","L","XL"],price:210,was:null,gender:"Men",glyph:"C"},
- {id:18,brand:"Toteme",name:"Straight Wool Trousers",cat:"Trousers",color:"Beige",hex:"#D8C7AE",sizes:["XS","S","M","L"],price:520,was:650,gender:"Women",glyph:"T"}
+ {id:1,brand:"Acne Studios",name:"Relaxed Wool Coat",cat:"Coats",color:"Black",hex:"#1a1a1a",sizes:["XS","S","M","L"],price:980,was:1400,gender:"Women",glyph:"A",img:"https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=800&q=80&auto=format&fit=crop"},
+ {id:2,brand:"Maison Margiela",name:"Tabi Leather Boots",cat:"Shoes",color:"Black",hex:"#1a1a1a",sizes:["37","38","39","40"],price:1120,was:null,gender:"Women",glyph:"M",img:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=800&q=80&auto=format&fit=crop"},
+ {id:3,brand:"Jil Sander",name:"Structured Leather Tote",cat:"Bags",color:"Beige",hex:"#D8C7AE",sizes:["One Size"],price:1450,was:1850,gender:"Women",glyph:"J",img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800&q=80&auto=format&fit=crop"},
+ {id:4,brand:"Lemaire",name:"Twisted Seam Trousers",cat:"Trousers",color:"Brown",hex:"#6B4A2F",sizes:["XS","S","M"],price:595,was:null,gender:"Women",glyph:"L",img:"https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=800&q=80&auto=format&fit=crop"},
+ {id:5,brand:"Toteme",name:"Scarf Wool Jacket",cat:"Coats",color:"Grey",hex:"#9A9A98",sizes:["S","M","L"],price:890,was:1190,gender:"Women",glyph:"T",img:"https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=800&q=80&auto=format&fit=crop"},
+ {id:6,brand:"Comme des Garçons",name:"Asymmetric Knit Sweater",cat:"Knitwear",color:"Red",hex:"#7A1226",sizes:["S","M"],price:720,was:null,gender:"Women",glyph:"C",img:"https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=800&q=80&auto=format&fit=crop"},
+ {id:7,brand:"Issey Miyake",name:"Pleated Midi Dress",cat:"Dresses",color:"White",hex:"#EDEDE8",sizes:["XS","S","M"],price:835,was:1045,gender:"Women",glyph:"I",img:"https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800&q=80&auto=format&fit=crop"},
+ {id:8,brand:"Rick Owens",name:"Draped Jersey Top",cat:"Tops",color:"Black",hex:"#1a1a1a",sizes:["XS","S","M","L"],price:460,was:null,gender:"Women",glyph:"R",img:"https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=800&q=80&auto=format&fit=crop"},
+ {id:9,brand:"Bottega Veneta",name:"Intrecciato Shoulder Bag",cat:"Bags",color:"Brown",hex:"#6B4A2F",sizes:["One Size"],price:2400,was:null,gender:"Women",glyph:"B",img:"https://images.unsplash.com/photo-1591561954557-26941169b49e?w=800&q=80&auto=format&fit=crop"},
+ {id:10,brand:"Dries Van Noten",name:"Printed Silk Shirt",cat:"Tops",color:"Blue",hex:"#33526E",sizes:["S","M","L"],price:640,was:850,gender:"Women",glyph:"D",img:"https://images.unsplash.com/photo-1495385794356-15371f348c31?w=800&q=80&auto=format&fit=crop"},
+ {id:11,brand:"Our Legacy",name:"Straight-Leg Jeans",cat:"Denim",color:"Blue",hex:"#33526E",sizes:["28","30","32","34"],price:420,was:null,gender:"Men",glyph:"O",img:"https://images.unsplash.com/photo-1542272604-787c3835535d?w=800&q=80&auto=format&fit=crop"},
+ {id:12,brand:"Acne Studios",name:"Logo Patch Hoodie",cat:"Knitwear",color:"Grey",hex:"#9A9A98",sizes:["S","M","L","XL"],price:380,was:480,gender:"Men",glyph:"A",img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800&q=80&auto=format&fit=crop"},
+ {id:13,brand:"Maison Margiela",name:"Replica Sneakers",cat:"Shoes",color:"White",hex:"#EDEDE8",sizes:["41","42","43","44"],price:670,was:null,gender:"Men",glyph:"M",img:"https://images.unsplash.com/photo-1549298916-b41d501d3772?w=800&q=80&auto=format&fit=crop"},
+ {id:14,brand:"Lemaire",name:"Wool Overshirt",cat:"Tops",color:"Brown",hex:"#6B4A2F",sizes:["S","M","L"],price:720,was:900,gender:"Men",glyph:"L",img:"https://images.unsplash.com/photo-1488161628813-04466f872be2?w=800&q=80&auto=format&fit=crop"},
+ {id:15,brand:"Rick Owens",name:"Cargo Wide Trousers",cat:"Trousers",color:"Black",hex:"#1a1a1a",sizes:["30","32","34"],price:890,was:null,gender:"Men",glyph:"R",img:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=800&q=80&auto=format&fit=crop"},
+ {id:16,brand:"Jil Sander",name:"Tailored Wool Blazer",cat:"Coats",color:"Black",hex:"#1a1a1a",sizes:["46","48","50"],price:1680,was:2100,gender:"Men",glyph:"J",img:"https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=800&q=80&auto=format&fit=crop"},
+ {id:17,brand:"Comme des Garçons",name:"Heart Logo T-Shirt",cat:"Tops",color:"White",hex:"#EDEDE8",sizes:["S","M","L","XL"],price:210,was:null,gender:"Men",glyph:"C",img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&q=80&auto=format&fit=crop"},
+ {id:18,brand:"Toteme",name:"Straight Wool Trousers",cat:"Trousers",color:"Beige",hex:"#D8C7AE",sizes:["XS","S","M","L"],price:520,was:650,gender:"Women",glyph:"T",img:"https://images.unsplash.com/photo-1581044777550-4cfa60707c03?w=800&q=80&auto=format&fit=crop"}
 ];
 const DESIGNERS=["Acne Studios","Ami Paris","Balenciaga","Bottega Veneta","Burberry","Celine","Comme des Garçons","Dries Van Noten","Fear of God","Givenchy","Helmut Lang","Issey Miyake","Jacquemus","Jil Sander","Khaite","Lemaire","Loewe","Maison Margiela","Marni","Nike","Off-White","Our Legacy","Prada","Raf Simons","Rick Owens","Saint Laurent","Sacai","The Row","Toteme","Undercover","Valentino","Versace","Wales Bonner","Yohji Yamamoto","Zegna"];
 const state={gender:"Women",saleOnly:false,cats:new Set(),designers:new Set(),colors:new Set(),sizes:new Set(),sort:"featured"};
@@ -308,7 +314,7 @@ function render(){
       <div class="card-img">
         ${p.was?`<span class="tag sale-tag">−${Math.round((1-p.price/p.was)*100)}%</span>`:`<span class="tag">New</span>`}
         <button class="heart ${wishlist.has(p.id)?"on":""}" aria-label="Add to wishlist" onclick="event.stopPropagation();toggleWish(${p.id},this)">${wishlist.has(p.id)?"♥":"♡"}</button>
-        <span class="glyph">${p.glyph}</span>
+        <span class="glyph">${p.glyph}</span><img src="${p.img}" alt="${p.brand} ${p.name}" loading="lazy" onerror="this.remove()">
       </div>
       <div class="card-info">
         <div class="brand">${p.brand}</div>
