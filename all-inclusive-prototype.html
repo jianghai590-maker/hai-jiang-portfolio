@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All-inclusive Design — CCT204 Concept Prototype by Hai Jiang</title>
+<meta name="description" content="CCT204 concept prototype: a community platform for design beginners — copyright-free pictures, music and 3D resources, community hubs, teacher chat, sharing and a cloud workplace. Led most of the design: Hai Jiang.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0D1226; --bg2:#121936; --card:#171F42; --card2:#1C2650;
+  --ink:#F4F6FF; --muted:#B9C2E8; --faint:#93A0D4;
+  --line:rgba(185,194,232,.22);
+  --grad:linear-gradient(90deg,#7C5CFF,#22C3E6);
+  --radius:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+a{color:#8FE3FF}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #22C3E6;outline-offset:2px}
+.banner{background:#070B1C;color:var(--muted);font-size:14px;padding:10px 24px;text-align:center;border-bottom:1px solid var(--line)}
+.banner strong{color:var(--ink)}
+.shell{display:grid;grid-template-columns:232px 1fr;min-height:calc(100vh - 45px)}
+.shell.with-rail{grid-template-columns:232px 1fr 264px}
+@media(max-width:1100px){.shell.with-rail{grid-template-columns:232px 1fr}.rail{display:none}}
+@media(max-width:760px){.shell,.shell.with-rail{grid-template-columns:1fr}.side{position:static!important;height:auto!important}}
+/* sidebar */
+.side{position:sticky;top:0;height:100vh;padding:24px 16px;border-right:1px solid var(--line);background:var(--bg2)}
+.logo{font-size:20px;font-weight:800;line-height:1.25;padding:0 8px 4px}
+.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo-sub{font-size:14px;color:var(--faint);padding:0 8px 24px}
+.nav-label{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);padding:16px 8px 8px;font-weight:600}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;color:var(--muted);font-size:16px;padding:9px 8px;border-radius:10px}
+.nav button svg{flex:0 0 18px}
+.nav button:hover{background:var(--card);color:var(--ink)}
+.nav button.active{background:var(--grad);color:#fff;font-weight:600}
+.nav .sub{padding-left:36px;font-size:14px}
+.side .login-btn{margin-top:24px;width:100%}
+/* main */
+main{padding:40px 48px 80px;min-width:0}
+@media(max-width:760px){main{padding:24px 16px 64px}}
+.view{display:none;max-width:1080px;margin:0 auto}
+.view.on{display:block}
+h1{font-size:40px;line-height:1.15;font-weight:800;margin-bottom:16px}
+h2{font-size:28px;line-height:1.25;font-weight:700;margin:40px 0 16px}
+h3{font-size:20px;line-height:1.35;font-weight:700}
+.lead{font-size:20px;color:var(--muted);max-width:680px}
+.muted{color:var(--muted)} .small{font-size:14px} .faint{color:var(--faint)}
+.btn{display:inline-block;border:0;border-radius:999px;padding:12px 24px;font-size:16px;font-weight:600;text-decoration:none}
+.btn-grad{background:var(--grad);color:#fff}
+.btn-ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:#22C3E6}
+.btn-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:32px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.grid{display:grid;gap:24px}
+.grid-3{grid-template-columns:repeat(3,1fr)} .grid-2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:900px){.grid-3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid-3,.grid-2{grid-template-columns:1fr}}
+.chip{display:inline-block;font-size:14px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 12px;margin:0 6px 6px 0}
+.tag{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:#8FE3FF;font-weight:600;margin-bottom:8px}
+/* landing */
+.hero{padding:64px 0 24px}
+.hero h1{font-size:56px;max-width:760px}
+@media(max-width:760px){.hero h1{font-size:40px}}
+.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-img{margin-top:40px;border-radius:var(--radius);overflow:hidden;position:relative;aspect-ratio:21/9;background:var(--card)}
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-img figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 24px 16px;background:linear-gradient(transparent,rgba(7,11,28,.88));color:var(--muted);font-size:14px}
+/* home entries */
+.entry{display:block;text-decoration:none;color:var(--ink)}
+.entry:hover{border-color:#22C3E6}
+.entry .num{font-size:28px;font-weight:800}
+.entry p{color:var(--muted);font-size:14px;margin-top:4px}
+/* pictures */
+.pic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media(max-width:900px){.pic-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.pic-grid{grid-template-columns:1fr}}
+.pic{padding:0;overflow:hidden;text-align:left;color:var(--ink);width:100%}
+.pic .ph{aspect-ratio:4/3;position:relative;background:var(--card2)}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic .ph::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,rgba(7,11,28,.75))}
+.pic .meta{padding:16px 24px 24px}
+.pic .meta p{color:var(--muted);font-size:14px}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);padding:0;max-width:720px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(7,11,28,.8)}
+dialog img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.dialog-body{padding:24px}
+/* music */
+.track{display:flex;align-items:center;gap:16px;width:100%;text-align:left;color:var(--ink)}
+.track:hover{border-color:#22C3E6}
+.track .play{flex:0 0 44px;height:44px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#fff}
+.track .grow{flex:1;min-width:0}
+.track .grow p{color:var(--muted);font-size:14px}
+.player{position:sticky;bottom:16px;margin-top:24px;display:flex;align-items:center;gap:16px;background:var(--card2)}
+.player .bar{flex:1;height:6px;border-radius:999px;background:rgba(185,194,232,.25);overflow:hidden}
+.player .fill{height:100%;width:0;background:var(--grad);transition:width .3s linear}
+/* posts */
+.post{display:block;width:100%;text-align:left;color:var(--ink);margin-bottom:24px}
+.post:hover{border-color:#22C3E6}
+.post p{color:var(--muted);margin-top:8px}
+.byline{color:var(--faint);font-size:14px;margin-top:12px}
+.article{max-width:760px;margin:0 auto}
+.article p{margin-bottom:16px;color:#E4E9FF}
+.comment{border-top:1px solid var(--line);padding:16px 0}
+.comment p{color:var(--muted)}
+textarea,input[type=text],input[type=email],input[type=password],select{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:10px;color:var(--ink);font:inherit;padding:12px 16px;margin:8px 0 16px}
+label{font-weight:600;font-size:14px}
+form .btn{margin-top:8px}
+.notice{display:none;background:var(--card2);border:1px solid #22C3E6;border-radius:10px;padding:12px 16px;margin-top:16px;color:var(--ink)}
+.notice.on{display:block}
+/* search */
+.search-row{display:flex;gap:16px}.search-row input{margin:0}.search-row .btn{flex:0 0 auto}
+.trend{display:flex;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);width:100%;background:none;border-top:0;border-left:0;border-right:0;color:var(--ink);text-align:left;font-size:16px}
+.trend b{color:#8FE3FF;min-width:24px}
+/* chat */
+.chat-log{display:flex;flex-direction:column;gap:16px;margin:24px 0}
+.msg{max-width:72%;padding:12px 16px;border-radius:16px;background:var(--card)}
+.msg.me{align-self:flex-end;background:var(--grad);color:#fff}
+.msg .who{font-size:14px;font-weight:600;margin-bottom:4px}
+.chat-row{display:flex;gap:16px}.chat-row input{margin:0}
+/* share / workplace */
+.radio-card{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.radio-card input{margin-top:6px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.toolbar button{background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:8px 14px;font-size:14px}
+.toolbar button.active{background:var(--grad);color:#fff;border-color:transparent;font-weight:600}
+.canvas{position:relative;height:440px;border-radius:var(--radius);border:1px solid var(--line);background:
+  linear-gradient(rgba(185,194,232,.08) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(185,194,232,.08) 1px,transparent 1px),#0A0F24;
+  background-size:32px 32px;overflow:hidden}
+.shape{position:absolute;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:600;font-size:14px;padding:8px;text-align:center}
+/* rail */
+.rail{padding:40px 24px;border-left:1px solid var(--line)}
+.rail h3{margin-bottom:16px}
+.member{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.avatar{flex:0 0 36px;height:36px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-weight:700;color:#fff;font-size:14px}
+.member .grow{flex:1;min-width:0}.member p{font-size:14px;color:var(--faint)}
+.follow{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:4px 14px;font-size:14px}
+.follow.on{background:var(--grad);border-color:transparent;color:#fff}
+footer{border-top:1px solid var(--line);padding:24px 48px;color:var(--faint);font-size:14px}
+</style>
+</head>
+<body>
+<div class="banner"><strong>CCT204 Concept Prototype</strong> · All-inclusive Design · Led most of the design: Hai Jiang · Demo data &amp; Unsplash imagery — not a live product</div>
+<div class="shell" id="shell">
+<aside class="side">
+  <div class="logo">All-inclusive <span>Design</span></div>
+  <div class="logo-sub">Create · Connect · Inspire</div>
+  <nav class="nav" id="nav" aria-label="Explore">
+    <div class="nav-label">Explore</div>
+    <button data-view="landing">Landing</button>
+    <button data-view="home">Home</button>
+    <button data-view="help">Help</button>
+    <div class="nav-label">Source</div>
+    <button data-view="pictures" class="sub">Pictures</button>
+    <button data-view="music" class="sub">Music</button>
+    <button data-view="threed" class="sub">3D Project</button>
+    <div class="nav-label">Community</div>
+    <button data-view="search">Search</button>
+    <button data-view="hubs">Hubs</button>
+    <button data-view="chat">Teacher Chat</button>
+    <button data-view="share">Share</button>
+    <button data-view="workplace">Work Place</button>
+  </nav>
+  <button class="btn btn-grad login-btn" data-go="login">Log in</button>
+</aside>
+<main id="main">
+<!-- LANDING -->
+<section class="view" id="view-landing">
+  <div class="hero">
+    <div class="tag">A community platform for design beginners</div>
+    <h1>Create, Connect, Inspire. <em>Starts here.</em></h1>
+    <p class="lead">All-inclusive Design brings copyright-free pictures, music and 3D resources together with community feedback, online teachers, sharing and a cloud workplace — so beginners never have to learn alone.</p>
+    <div class="btn-row">
+      <button class="btn btn-grad" data-go="login">Get Started</button>
+      <button class="btn btn-ghost" data-go="home">Explore Community</button>
+    </div>
+    <figure class="hero-img">
+      <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1600&q=80&auto=format&fit=crop" alt="Design workspace with sketches and colour swatches" onerror="this.remove()">
+      <figcaption>Demo imagery via Unsplash. Platform statistics shown in this prototype are illustrative demo data.</figcaption>
+    </figure>
+  </div>
+  <h2>Everything a beginner needs, in one place</h2>
+  <div class="grid grid-3">
+    <div class="card"><h3>Free resources</h3><p class="muted">Copyright-free pictures, music and 3D assets with clear licence notes on every item — no more guessing what you may use.</p></div>
+    <div class="card"><h3>Community hubs</h3><p class="muted">Ask questions, share progress and learn from designers who remember being beginners. Anonymous posting is welcome.</p></div>
+    <div class="card"><h3>Teachers &amp; workplace</h3><p class="muted">Chat with online teachers, then keep working in a cloud workplace with autosave and version history.</p></div>
+  </div>
+</section>
+
+<!-- HOME -->
+<section class="view" id="view-home">
+  <div class="tag">Home</div>
+  <h1>Find your community on All-inclusive Design</h1>
+  <p class="lead">Start with free resources, then share what you make and get feedback from the community.</p>
+  <div class="btn-row"><button class="btn btn-grad" data-go="hubs">Share your first project</button>
+  <button class="btn btn-ghost" data-go="search">Search resources &amp; posts</button></div>
+  <h2>Source — free resources</h2>
+  <div class="grid grid-3">
+    <button class="card entry" data-go="music"><div class="num">23,032</div><h3>Free Music</h3><p>Tracks cleared for use in your projects. Demo data.</p></button>
+    <button class="card entry" data-go="pictures"><div class="num">3,102,345</div><h3>Free Pictures</h3><p>Photography and illustration, licence shown per image. Demo data.</p></button>
+    <button class="card entry" data-go="threed"><div class="num">3D</div><h3>3D Project</h3><p>Models, printable assets and scene tools. Demo data.</p></button>
+  </div>
+  <h2>Community</h2>
+  <div class="grid grid-2">
+    <button class="card entry" data-go="hubs"><div class="num">5,123 online</div><h3>Hubs Community</h3><p>Experience posts, challenges and anonymous help requests. Demo data.</p></button>
+    <button class="card entry" data-go="hubs"><div class="num">8,321 online</div><h3>Idea Share Board</h3><p>Design ideas, structure sketches and mind maps. Demo data.</p></button>
+  </div>
+</section>
+
+<!-- PICTURES -->
+<section class="view" id="view-pictures">
+  <div class="tag">Source · Pictures</div>
+  <h1>Copyright-free pictures</h1>
+  <p class="lead">Every image carries its licence. Open one to see download options and exactly how you may use it.</p>
+  <h2>Browse</h2>
+  <div class="pic-grid" id="pic-grid"></div>
+  <p class="small faint" style="margin-top:24px">Demo imagery via Unsplash. Counts are illustrative demo data.</p>
+</section>
+
+<!-- MUSIC -->
+<section class="view" id="view-music">
+  <div class="tag">Source · Music</div>
+  <h1>Copyright-free music</h1>
+  <p class="lead">Tracks cleared for design projects, videos and presentations. Preview before you download.</p>
+  <h2>Make a song about anything</h2>
+  <div class="card">
+    <label for="song-prompt">Describe the mood or topic</label>
+    <input type="text" id="song-prompt" placeholder="e.g. a calm lo-fi loop for a portfolio walkthrough">
+    <button class="btn btn-grad" id="song-gen">Generate demo track</button>
+    <div class="notice" id="song-notice" role="status"></div>
+  </div>
+  <h2>Tracks</h2>
+  <div class="grid" id="track-list" style="gap:16px"></div>
+  <div class="card player" aria-live="polite">
+    <button class="btn btn-grad" id="player-toggle" style="padding:8px 20px">Play</button>
+    <div style="min-width:160px"><strong id="player-title">Nothing playing</strong><div class="small faint" id="player-sub">Pick a track above</div></div>
+    <div class="bar"><div class="fill" id="player-fill"></div></div>
+    <span class="small muted" id="player-time">0:00</span>
+  </div>
+</section>
+
+<!-- 3D -->
+<section class="view" id="view-threed">
+  <div class="tag">Source · 3D Project</div>
+  <h1>3D project resources</h1>
+  <p class="lead">Models and tools for learning 3D without starting from an empty scene.</p>
+  <h2>What's inside</h2>
+  <div class="grid grid-3" id="threed-grid"></div>
+</section>
+
+<!-- HUBS -->
+<section class="view" id="view-hubs">
+  <div class="tag">Community · Hubs</div>
+  <h1>Hubs — learn in public</h1>
+  <p class="lead">Experience posts from designers at every level. Titles, authors and articles match — open any post to read and comment.</p>
+  <h2>Latest posts</h2>
+  <div id="post-list"></div>
+</section>
+
+<!-- POST DETAIL -->
+<section class="view" id="view-post">
+  <button class="btn btn-ghost" data-go="hubs">← Back to Hubs</button>
+  <article class="article" style="margin-top:32px">
+    <div class="tag" id="post-tag"></div>
+    <h1 id="post-title" style="font-size:28px"></h1>
+    <p class="byline" id="post-byline"></p>
+    <div id="post-body" style="margin-top:24px"></div>
+    <h2>Comments</h2>
+    <div id="comment-list"></div>
+    <form id="comment-form">
+      <label for="comment-name">Your name (or stay anonymous)</label>
+      <input type="text" id="comment-name" placeholder="Anonymous">
+      <label for="comment-text">Comment</label>
+      <textarea id="comment-text" rows="3" required placeholder="Be kind and specific — beginners read these."></textarea>
+      <button class="btn btn-grad" type="submit">Post comment</button>
+    </form>
+  </article>
+</section>
+
+<!-- SEARCH -->
+<section class="view" id="view-search">
+  <div class="tag">Search</div>
+  <h1>Search resources &amp; posts</h1>
+  <form class="search-row" id="search-form" style="margin-top:24px">
+    <input type="text" id="search-input" placeholder="Try “logo”, “texture” or “3D printing”" aria-label="Search">
+    <button class="btn btn-grad" type="submit">Search</button>
+  </form>
+  <div id="search-results" style="margin-top:24px"></div>
+  <h2>Trending in design</h2>
+  <div id="trend-list"></div>
+</section>
+
+<!-- CHAT -->
+<section class="view" id="view-chat">
+  <div class="tag">Community · Teacher Chat</div>
+  <h1>Ask an online teacher</h1>
+  <p class="lead">Designer Stark is online now. Ask about tools, portfolios or your current project.</p>
+  <div class="chat-log" id="chat-log"></div>
+  <form class="chat-row" id="chat-form">
+    <input type="text" id="chat-input" placeholder="Write a message…" aria-label="Message" required>
+    <button class="btn btn-grad" type="submit">Send</button>
+  </form>
+  <p class="small faint" style="margin-top:16px">Demo conversation — replies are simulated in this prototype.</p>
+</section>
+
+<!-- SHARE -->
+<section class="view" id="view-share">
+  <div class="tag">Share</div>
+  <h1>Share your project</h1>
+  <p class="lead">Choose who can see it before you publish. You can change this at any time.</p>
+  <form id="share-form" style="margin-top:32px">
+    <label for="share-title">Project title</label>
+    <input type="text" id="share-title" placeholder="e.g. My first logo — feedback welcome" required>
+    <label>Visibility</label>
+    <div class="grid" style="gap:16px;margin:8px 0 16px">
+      <label class="card radio-card"><input type="radio" name="vis" value="Private share — only people with the link" checked><span><strong>Private share</strong><br><span class="muted small">Only people with the link can view.</span></span></label>
+      <label class="card radio-card"><input type="radio" name="vis" value="Online working — collaborators can edit"><span><strong>Online working</strong><br><span class="muted small">Invited collaborators can edit with you.</span></span></label>
+      <label class="card radio-card"><input type="radio" name="vis" value="Share to Community — public post in Hubs"><span><strong>Share to Community</strong><br><span class="muted small">Public post in Hubs, open for comments.</span></span></label>
+      <label class="card radio-card"><input type="radio" name="vis" value="Share to Online — public link anyone can open"><span><strong>Share to Online</strong><br><span class="muted small">A public link anyone can open, no account needed.</span></span></label>
+    </div>
+    <label for="share-note">Note for viewers (optional)</label>
+    <textarea id="share-note" rows="3" placeholder="What kind of feedback would help most?"></textarea>
+    <button class="btn btn-grad" type="submit">Publish</button>
+    <button class="btn btn-ghost" type="button" id="share-download">Download project</button>
+    <div class="notice" id="share-notice" role="status"></div>
+  </form>
+</section>
+
+<!-- WORKPLACE -->
+<section class="view" id="view-workplace">
+  <div class="tag">Work Place</div>
+  <h1>Your cloud workplace</h1>
+  <p class="lead">Autosave and version history are always on — your work is recoverable even if a file is lost.</p>
+  <h2>Canvas</h2>
+  <div class="toolbar" id="toolbar" role="toolbar" aria-label="Canvas tools">
+    <button data-tool="select" class="active">Select</button>
+    <button data-tool="frame">Frame</button>
+    <button data-tool="shape">Shape</button>
+    <button data-tool="text">Text</button>
+    <button data-tool="image">Image</button>
+    <button id="canvas-add">+ Add element</button>
+    <button id="canvas-clear">Clear</button>
+  </div>
+  <div class="canvas" id="canvas" aria-label="Design canvas"></div>
+  <p class="small muted" style="margin-top:16px" id="canvas-status">Autosaved just now · Version history available · Demo canvas</p>
+</section>
+
+<!-- HELP -->
+<section class="view" id="view-help">
+  <div class="tag">Help</div>
+  <h1>Find help, or offer it</h1>
+  <div class="grid grid-3" style="margin-top:32px">
+    <button class="card entry" data-go="hubs"><h3>Find Help</h3><p>Browse help requests and answers in Hubs.</p></button>
+    <button class="card entry" data-go="share"><h3>Share to Community</h3><p>Post your work and ask for specific feedback.</p></button>
+    <button class="card entry" data-go="chat"><h3>Find Us</h3><p>Talk to an online teacher directly.</p></button>
+  </div>
+  <h2>Contact the team</h2>
+  <form id="help-form">
+    <label for="help-name">Name</label>
+    <input type="text" id="help-name" required>
+    <label for="help-email">Email</label>
+    <input type="email" id="help-email" required placeholder="you@example.com">
+    <label for="help-msg">How can we help?</label>
+    <textarea id="help-msg" rows="4" required></textarea>
+    <button class="btn btn-grad" type="submit">Send message</button>
+    <div class="notice" id="help-notice" role="status"></div>
+  </form>
+</section>
+
+<!-- LOGIN -->
+<section class="view" id="view-login">
+  <div class="tag">Account</div>
+  <h1>Welcome back</h1>
+  <p class="lead">Log in to save resources, join Hubs and open your workplace.</p>
+  <form id="login-form" style="max-width:480px;margin-top:32px">
+    <label for="login-email">Email</label>
+    <input type="email" id="login-email" required placeholder="you@example.com">
+    <label for="login-pass">Password</label>
+    <input type="password" id="login-pass" required placeholder="••••••••">
+    <button class="btn btn-grad" type="submit">Log in</button>
+    <button class="btn btn-ghost" type="button" id="signup-btn">Create account</button>
+    <div class="notice" id="login-notice" role="status"></div>
+  </form>
+  <p class="small faint" style="margin-top:16px">Prototype only — no real account is created and nothing is sent anywhere.</p>
+</section>
+</main>
+
+<aside class="rail" id="rail">
+  <h3>New members</h3>
+  <div id="member-list"></div>
+  <p class="small faint" style="margin-top:16px">Member names and counts are demo data.</p>
+</aside>
+</div>
+<footer>All-inclusive Design — CCT204 concept prototype · Led most of the design: Hai Jiang · Demo data &amp; Unsplash imagery · Not a live product</footer>
+
+<dialog id="pic-dialog" aria-labelledby="pic-dialog-title">
+  <img id="pic-dialog-img" alt="">
+  <div class="dialog-body">
+    <h3 id="pic-dialog-title"></h3>
+    <p class="muted" id="pic-dialog-meta"></p>
+    <p style="margin-top:12px"><strong>Licence:</strong> free to use in personal and commercial design projects with attribution to the photographer via Unsplash. Do not resell the image itself or imply endorsement. (Demo licence text for this prototype.)</p>
+    <div class="btn-row">
+      <a class="btn btn-grad" id="pic-download" href="#" target="_blank" rel="noopener">Download original</a>
+      <button class="btn btn-ghost" id="pic-close">Close</button>
+    </div>
+  </div>
+</dialog>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const railViews=new Set(['home','hubs']);
+function go(view){
+  $$('.view').forEach(v=>v.classList.toggle('on',v.id==='view-'+view));
+  $$('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+  const rail=railViews.has(view);
+  $('#shell').classList.toggle('with-rail',rail);
+  $('#rail').style.display=rail?'':'none';
+  window.scrollTo({top:0});
+  location.hash=view;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-go]'); if(b) go(b.dataset.go);
+  const n=e.target.closest('#nav button'); if(n) go(n.dataset.view);
+});
+
+/* members rail */
+const members=[['Final Jason','@finlayjason'],['Rinkidsb','New member'],['Hiyes','New member'],['Naaomi','New member'],['Dinzheng','New member']];
+$('#member-list').innerHTML=members.map(m=>`<div class="member"><div class="avatar">${m[0][0]}</div><div class="grow"><strong>${m[0]}</strong><p>${m[1]}</p></div><button class="follow">Follow</button></div>`).join('');
+$$('.follow').forEach(b=>b.onclick=()=>{b.classList.toggle('on');b.textContent=b.classList.contains('on')?'Following':'Follow';});
+
+/* pictures */
+const U=id=>`https://images.unsplash.com/photo-${id}?w=900&q=80&auto=format&fit=crop`;
+const pics=[
+ ['Concrete curves','Architecture · demo','1487958449943-2429e8be8625'],
+ ['Studio desk flat-lay','Workspace · demo','1493421419110-74f4e85ba126'],
+ ['Colour and type studies','Graphic design · demo','1561070791-2526d30994b5'],
+ ['Gradient mesh study','Abstract · demo','1618005182384-a83a8bd57fbe'],
+ ['Brand board in progress','Branding · demo','1558655146-9f40138edfeb'],
+ ['Glass tower geometry','Architecture · demo','1511818966892-d7d671e672a2'],
+ ['Sketching interface ideas','UX process · demo','1586717791821-3f44a563fa4c'],
+ ['Poster wall','Print · demo','1572044162444-ad60f128bdea'],
+ ['Neon gradient waves','Abstract · demo','1620641788421-7a1c342ea42e'],
+];
+$('#pic-grid').innerHTML=pics.map((p,i)=>`<button class="card pic" data-pic="${i}"><div class="ph"><img loading="lazy" src="${U(p[2])}" alt="${p[0]}" onerror="this.remove()"></div><div class="meta"><h3>${p[0]}</h3><p>${p[1]} · Free licence</p></div></button>`).join('');
+const dlg=$('#pic-dialog');
+$$('[data-pic]').forEach(b=>b.onclick=()=>{
+  const p=pics[+b.dataset.pic];
+  $('#pic-dialog-img').src=U(p[2]); $('#pic-dialog-img').alt=p[0];
+  $('#pic-dialog-title').textContent=p[0];
+  $('#pic-dialog-meta').textContent=p[1]+' · Demo imagery via Unsplash';
+  $('#pic-download').href=U(p[2]);
+  dlg.showModal();
+});
+$('#pic-close').onclick=()=>dlg.close();
+
+/* music */
+const tracks=[
+ ['Morning Studio Loop','Lo-fi · 2:14 · free licence'],
+ ['Focus Gradient','Ambient · 3:02 · free licence'],
+ ['Portfolio Walkthrough Bed','Corporate light · 1:48 · free licence'],
+ ['Sketchbook Jazz','Jazz trio · 2:37 · free licence'],
+ ['Launch Day Pulse','Electronic · 2:05 · free licence'],
+];
+let playing=-1,progress=0,timer=null;
+$('#track-list').innerHTML=tracks.map((t,i)=>`<button class="card track" data-track="${i}"><span class="play">▶</span><span class="grow"><strong>${t[0]}</strong><p>${t[1]}</p></span><span class="small muted">Preview</span></button>`).join('');
+function setPlayer(i){
+  playing=i; progress=0;
+  $('#player-title').textContent=tracks[i][0];
+  $('#player-sub').textContent=tracks[i][1]+' · demo preview';
+  $('#player-toggle').textContent='Pause';
+  clearInterval(timer);
+  timer=setInterval(()=>{progress=Math.min(100,progress+2);$('#player-fill').style.width=progress+'%';
+    const s=Math.round(progress*1.34);$('#player-time').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+    if(progress>=100){clearInterval(timer);$('#player-toggle').textContent='Play';}},300);
+}
+$$('[data-track]').forEach(b=>b.onclick=()=>setPlayer(+b.dataset.track));
+$('#player-toggle').onclick=()=>{
+  if(playing<0){setPlayer(0);return;}
+  if(timer){clearInterval(timer);timer=null;$('#player-toggle').textContent='Play';}
+  else{const keep=progress;setPlayer(playing);progress=keep;}
+};
+$('#song-gen').onclick=()=>{
+  const v=$('#song-prompt').value.trim();
+  const n=$('#song-notice');n.classList.add('on');
+  n.textContent=v?`Demo track queued: “${v}” — in the full product this would generate a preview you can licence and download.`:'Describe a mood first, then generate.';
+};
+
+/* 3D */
+const threed=[['3D Models','Ready-made models to study, remix and render.'],['Printable Models','Meshes prepared for 3D printing, with scale notes.'],['Scene Creation Tools','Lighting, camera and environment presets.'],['Animation and Effects','Keyframe basics and simple motion effects.'],['Collaborative Editing','Edit the same scene with classmates in real time.'],['Customizable Assets','Materials and colours you can swap in one click.']];
+$('#threed-grid').innerHTML=threed.map(t=>`<div class="card"><h3>${t[0]}</h3><p class="muted" style="margin-top:8px">${t[1]}</p><p class="small faint" style="margin-top:12px">Demo catalogue</p></div>`).join('');
+
+/* posts */
+const posts=[
+ {tag:'Challenges',title:'Balancing aesthetics and function',author:'Anonymous User',time:'2 hours ago',
+  body:['I keep making screens that look good in screenshots but confuse people when they actually try to use them. The turning point for me was watching a friend use my prototype without any instructions.','Understanding user needs came before styling: I wrote down the three tasks the page had to support, then let feedback decide what to remove. Most of my revisions were deletions.','Communication helped most — explaining why a choice exists made critique easier to hear and much more useful.'],
+  comments:[['Teacher Martin','Removing is designing. What did you cut first?']]},
+ {tag:'Saved work',title:'This platform saved my work',author:'Alex',time:'5 hours ago',
+  body:['I lost my local project file the night before a critique. Because my workplace autosaves with version history, I restored the previous version from the cloud in minutes.','Lesson learned: keep the source of truth online, and export a backup before big changes.'],
+  comments:[['Naaomi','Version history has saved me twice this term.']]},
+ {tag:'Design elements',title:'Thinking about design elements',author:'Teacher Martin',time:'Yesterday',
+  body:['Four elements carry most beginner work: shape, colour, texture and typography. Change one at a time and notice what breaks.','Shape sets structure, colour sets mood and hierarchy, texture adds depth, and typography does most of the talking. Master these before chasing effects.'],
+  comments:[['Hiyes','The one-at-a-time rule finally made my poster readable.']]},
+ {tag:'Learning path',title:'From beginner to confident: four stages',author:'Designer Steven',time:'Yesterday',
+  body:['Stage one is copying good work to train your eye. Stage two is learning the tools properly. Stage three is small original projects with feedback. Stage four is explaining your decisions to others.','Most people quit in stage two, when the tools feel slow. Push through — speed arrives suddenly.'],
+  comments:[]},
+ {tag:'Tutorial',title:'How to create your own logo — zero-basis teaching',author:'Nathan Williams',time:'2 days ago',
+  body:['Start with words, not drawings: write what the logo must communicate in one sentence. Then sketch twenty rough ideas in ten minutes — quantity first.','Pick two directions, set them in a clean typeface, and test them tiny and in pure black. If it survives that, it is a logo.'],
+  comments:[['Rinkidsb','The tiny-and-black test killed my favourite, but the survivor is better.']]},
+ {tag:'Collaboration',title:'Do not work alone',author:'Jason Yuan',time:'3 days ago',
+  body:['Working alone feels efficient until you are stuck on a problem someone else solved last week. Sharing early drafts invites the feedback that actually moves a project.','Post the ugly version. This community is built for exactly that.'],
+  comments:[['Dinzheng','Posting my ugly draft today, then.']]},
+];
+let currentPost=0;
+function renderPosts(){
+  $('#post-list').innerHTML=posts.map((p,i)=>`<button class="card post" data-post="${i}"><div class="tag">${p.tag}</div><h3>${p.title}</h3><p>${p.body[0]}</p><div class="byline">${p.author} · ${p.time} · ${p.comments.length} comment${p.comments.length===1?'':'s'}</div></button>`).join('');
+  $$('[data-post]').forEach(b=>b.onclick=()=>openPost(+b.dataset.post));
+}
+function openPost(i){
+  currentPost=i;const p=posts[i];
+  $('#post-tag').textContent=p.tag;$('#post-title').textContent=p.title;
+  $('#post-byline').textContent=`${p.author} · ${p.time}`;
+  $('#post-body').innerHTML=p.body.map(t=>`<p>${t}</p>`).join('');
+  renderComments();go('post');
+}
+function renderComments(){
+  const p=posts[currentPost];
+  $('#comment-list').innerHTML=p.comments.length?p.comments.map(c=>`<div class="comment"><strong>${c[0]}</strong><p>${c[1]}</p></div>`).join(''):'<p class="muted">No comments yet — be the first.</p>';
+}
+$('#comment-form').onsubmit=e=>{
+  e.preventDefault();
+  const name=$('#comment-name').value.trim()||'Anonymous';
+  posts[currentPost].comments.push([name,$('#comment-text').value.trim()]);
+  $('#comment-text').value='';renderComments();renderPosts();
+};
+renderPosts();
+
+/* search */
+const trends=['logo tutorial','free fonts','3D printing basics','colour palette','portfolio feedback','typography hierarchy','icon design','poster layout'];
+$('#trend-list').innerHTML=trends.map((t,i)=>`<button class="trend" data-trend="${t}"><b>${i+1}</b>${t}</button>`).join('');
+function doSearch(q){
+  q=q.trim().toLowerCase();const box=$('#search-results');
+  if(!q){box.innerHTML='';return;}
+  const hits=[];
+  posts.forEach((p,i)=>{if((p.title+' '+p.tag+' '+p.body.join(' ')).toLowerCase().includes(q))hits.push(`<button class="card post" data-hit-post="${i}"><div class="tag">Hubs · ${p.tag}</div><h3>${p.title}</h3><p>${p.author} · ${p.time}</p></button>`);});
+  pics.forEach(p=>{if((p[0]+' '+p[1]).toLowerCase().includes(q))hits.push(`<div class="card" style="margin-bottom:24px"><div class="tag">Pictures</div><h3>${p[0]}</h3><p class="muted">${p[1]} · Free licence</p></div>`);});
+  tracks.forEach(t=>{if(t[0].toLowerCase().includes(q))hits.push(`<div class="card" style="margin-bottom:24px"><div class="tag">Music</div><h3>${t[0]}</h3><p class="muted">${t[1]}</p></div>`);});
+  box.innerHTML=hits.length?`<h2>${hits.length} result${hits.length===1?'':'s'} for “${q}”</h2>`+hits.join(''):`<div class="card"><h3>No results for “${q}”</h3><p class="muted">Try “logo”, “texture”, “3D” or browse the trending topics below.</p></div>`;
+  $$('[data-hit-post]').forEach(b=>b.onclick=()=>openPost(+b.dataset.hitPost));
+}
+$('#search-form').onsubmit=e=>{e.preventDefault();doSearch($('#search-input').value);};
+$$('[data-trend]').forEach(b=>b.onclick=()=>{$('#search-input').value=b.dataset.trend;doSearch(b.dataset.trend);});
+
+/* chat */
+const chatLog=$('#chat-log');
+function addMsg(who,text,me){
+  chatLog.insertAdjacentHTML('beforeend',`<div class="msg${me?' me':''}"><div class="who">${who}</div>${text}</div>`);
+}
+addMsg('Designer Stark','Hi! I teach visual design here. What are you working on today?');
+$('#chat-form').onsubmit=e=>{
+  e.preventDefault();const v=$('#chat-input').value.trim();if(!v)return;
+  addMsg('You',v,true);$('#chat-input').value='';
+  setTimeout(()=>addMsg('Designer Stark','Good question. Share your draft in Hubs or the workplace and I will mark up the hierarchy, spacing and type choices with you.'),600);
+};
+
+/* share / help / login */
+$('#share-form').onsubmit=e=>{
+  e.preventDefault();
+  const vis=document.querySelector('input[name=vis]:checked').value;
+  const n=$('#share-notice');n.classList.add('on');
+  n.textContent=`Published “${$('#share-title').value.trim()}” — ${vis}. (Demo: nothing was uploaded.)`;
+};
+$('#share-download').onclick=()=>{
+  const n=$('#share-notice');n.classList.add('on');
+  n.textContent='Demo: in the full product this downloads your project files and licence notes as one archive.';
+};
+$('#help-form').onsubmit=e=>{
+  e.preventDefault();const n=$('#help-notice');n.classList.add('on');
+  n.textContent='Thanks — your message is queued for the team. (Demo form: nothing was sent.)';
+};
+$('#login-form').onsubmit=e=>{
+  e.preventDefault();const n=$('#login-notice');n.classList.add('on');
+  n.textContent='Demo login successful — taking you home.';
+  setTimeout(()=>go('home'),700);
+};
+$('#signup-btn').onclick=()=>{
+  const n=$('#login-notice');n.classList.add('on');
+  n.textContent='Demo account created — taking you home.';
+  setTimeout(()=>go('home'),700);
+};
+
+/* workplace canvas */
+const canvas=$('#canvas');let shapeN=0;
+const palette=['linear-gradient(135deg,#7C5CFF,#22C3E6)','#2A3A8F','#14532D','#7A2E5A','#8A5A12'];
+function addShape(label){
+  shapeN++;
+  const d=document.createElement('div');d.className='shape';
+  d.style.cssText=`left:${24+(shapeN*47)%560}px;top:${24+(shapeN*61)%300}px;width:${130+(shapeN%3)*40}px;height:${84+(shapeN%2)*36}px;background:${palette[shapeN%palette.length]}`;
+  d.textContent=label||('Element '+shapeN);
+  canvas.appendChild(d);
+  $('#canvas-status').textContent='Autosaved just now · '+shapeN+' element'+(shapeN===1?'':'s')+' · Version history available · Demo canvas';
+}
+addShape('Hero frame');addShape('Logo sketch');addShape('Colour palette');
+$('#canvas-add').onclick=()=>addShape();
+$('#canvas-clear').onclick=()=>{canvas.innerHTML='';shapeN=0;$('#canvas-status').textContent='Canvas cleared · Autosaved · Demo canvas';};
+$$('#toolbar [data-tool]').forEach(b=>b.onclick=()=>{
+  $$('#toolbar [data-tool]').forEach(x=>x.classList.toggle('active',x===b));
+  if(b.dataset.tool!=='select')addShape(b.textContent+' element');
+});
+
+go((location.hash||'#landing').slice(1) in {landing:1,home:1,pictures:1,music:1,threed:1,hubs:1,search:1,chat:1,share:1,workplace:1,help:1,login:1}?(location.hash||'#landing').slice(1):'landing');
+</script>
+</body>
+</html>
