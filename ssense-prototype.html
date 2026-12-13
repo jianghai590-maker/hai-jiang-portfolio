@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SSENSE — IA Redesign Concept Prototype by Hai Jiang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#111111;--grey:#6E6E6E;--bg:#F2F2F0;--wine:#7A1226;--line:#E4E4E0}
+body{font-family:'Inter',Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;font-size:13px;line-height:1.5}
+a{color:inherit;text-decoration:none;cursor:pointer}
+button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit}
+
+/* concept banner */
+.concept{background:var(--ink);color:#fff;text-align:center;padding:8px 16px;font-size:11px;letter-spacing:.04em}
+.concept b{font-weight:700}
+.concept span{opacity:.75}
+
+/* header */
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:50}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:64px}
+.nav-left,.nav-right{display:flex;gap:28px;align-items:center}
+.nav a{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:6px 0;border-bottom:2px solid transparent}
+.nav a:hover{border-bottom-color:var(--ink)}
+.nav a.sale{color:var(--wine)}
+.nav a.active{border-bottom-color:var(--ink)}
+.logo{font-size:22px;font-weight:800;letter-spacing:.18em;position:absolute;left:50%;transform:translateX(-50%)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:48px}
+.hero-panel{aspect-ratio:4/5;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:40px;color:#fff}
+.hero-panel.a{background:linear-gradient(160deg,#2b2b2e 0%,#111113 55%,#3a3a3e 100%)}
+.hero-panel.b{background:linear-gradient(200deg,#7A1226 0%,#4d0b18 60%,#2a060d 100%)}
+.hero-panel::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 75% 20%,rgba(255,255,255,.18),transparent 55%)}
+.hero-panel .kicker{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.8;position:relative;z-index:1}
+.hero-panel h1{font-size:56px;line-height:1.02;font-weight:800;letter-spacing:-.02em;margin:12px 0 16px;position:relative;z-index:1}
+.hero-panel p{max-width:340px;opacity:.85;position:relative;z-index:1}
+.cta{display:inline-block;margin-top:24px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-bottom:2px solid #fff;padding-bottom:4px;position:relative;z-index:1}
+.cta:hover{opacity:.75}
+.hero-caption{padding:0 48px 8px;color:var(--grey);font-size:11px;letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between}
+
+/* section heads */
+.section{padding:64px 48px 0}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid var(--line);padding-top:32px;margin-bottom:32px}
+.section-head h2{font-size:28px;font-weight:800;letter-spacing:-.01em}
+.section-head .sub{color:var(--grey);font-size:12px}
+
+/* listing layout */
+.listing{display:grid;grid-template-columns:220px 1fr;gap:48px;padding:0 48px 96px;align-items:start}
+.filters{position:sticky;top:96px}
+.filter-group{border-top:1px solid var(--line);padding:20px 0}
+.filter-group:first-child{border-top:none;padding-top:0}
+.filter-group h3{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+.filter-group label{display:flex;align-items:center;gap:10px;padding:5px 0;cursor:pointer;color:#333}
+.filter-group label:hover{color:#000}
+.filter-group input[type=checkbox]{appearance:none;width:15px;height:15px;border:1px solid #bbb;cursor:pointer;position:relative;flex:none}
+.filter-group input[type=checkbox]:checked{background:var(--ink);border-color:var(--ink)}
+.filter-group input[type=checkbox]:checked::after{content:"✓";color:#fff;font-size:10px;position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.filter-group .count{color:var(--grey);font-size:11px;margin-left:auto}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.swatch{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);cursor:pointer;position:relative}
+.swatch.sel{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
+.sizes{display:flex;gap:8px;flex-wrap:wrap}
+.size-btn{border:1px solid #ccc;padding:7px 12px;font-size:12px;font-weight:600}
+.size-btn:hover{border-color:var(--ink)}
+.size-btn.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:16px;flex-wrap:wrap}
+.result-count{font-size:12px;color:var(--grey);letter-spacing:.04em}
+.result-count b{color:var(--ink)}
+.sort-wrap{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--grey)}
+select{font-family:inherit;font-size:12px;font-weight:600;border:1px solid #ccc;padding:8px 10px;background:#fff;cursor:pointer}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--bg);padding:6px 8px 6px 12px;font-size:12px;font-weight:600}
+.chip button{font-size:14px;line-height:1;color:var(--grey)}
+.chip button:hover{color:var(--wine)}
+.clear-all{font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.clear-all:hover{color:var(--wine)}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 24px}
+.card{cursor:pointer}
+.card-img{aspect-ratio:3/4;background:var(--bg);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:transform .35s ease}
+.card:hover .card-img{transform:scale(.995)}
+.card-img .glyph{font-size:64px;font-weight:800;letter-spacing:-.03em;color:rgba(17,17,17,.14);transition:transform .4s ease}
+.card:hover .glyph{transform:scale(1.08)}
+.card-img .tag{position:absolute;top:14px;left:14px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:#fff;padding:4px 8px}
+.card-img .tag.sale-tag{color:var(--wine)}
+.heart{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;color:#999;opacity:0;transition:opacity .2s;z-index:2}
+.card:hover .heart,.heart.on{opacity:1}
+.heart.on{color:var(--wine)}
+.card-info{padding-top:14px}
+.brand{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.pname{font-size:13px;color:#333;margin:2px 0 4px}
+.price{font-size:13px;font-weight:600}
+.price .now{color:var(--wine)}
+.price .was{color:var(--grey);text-decoration:line-through;font-weight:400;margin-left:8px}
+.empty{grid-column:1/-1;text-align:center;padding:96px 0;color:var(--grey)}
+.empty h3{font-size:20px;color:var(--ink);margin-bottom:8px}
+
+/* designers */
+.alpha-bar{display:flex;flex-wrap:wrap;gap:4px;padding:0 48px 32px}
+.alpha-bar button{width:36px;height:36px;font-size:13px;font-weight:700;border:1px solid transparent}
+.alpha-bar button:hover{border-color:var(--ink)}
+.alpha-bar button.sel{background:var(--ink);color:#fff}
+.alpha-bar button:disabled{color:#ccc;cursor:default}
+.alpha-bar button:disabled:hover{border-color:transparent}
+.designer-cols{columns:3;column-gap:64px;padding:0 48px 96px}
+.designer-cols h4{font-size:15px;font-weight:800;margin:28px 0 12px;break-after:avoid}
+.designer-cols h4:first-child{margin-top:0}
+.designer-cols a{display:block;padding:4px 0;color:#333}
+.designer-cols a:hover{color:var(--wine);text-decoration:underline;text-underline-offset:3px}
+
+/* research note + footer */
+.research{background:var(--bg);margin:0 48px 96px;padding:40px}
+.research h3{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px}
+.research p{max-width:760px;color:#333}
+.research .stats{display:flex;gap:48px;margin-top:28px;flex-wrap:wrap}
+.research .stat b{font-size:30px;font-weight:800;display:block;letter-spacing:-.02em}
+.research .stat span{color:var(--grey);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+footer{border-top:1px solid var(--line);padding:48px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px}
+footer .logo-f{font-size:18px;font-weight:800;letter-spacing:.18em;margin-bottom:12px}
+footer p{color:var(--grey);max-width:300px}
+footer h5{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+footer a{display:block;padding:4px 0;color:#333}
+footer a:hover{text-decoration:underline;text-underline-offset:3px}
+.legal{border-top:1px solid var(--line);padding:20px 48px;color:var(--grey);font-size:11px;display:flex;justify-content:space-between}
+.live{position:fixed;right:24px;bottom:24px;background:var(--ink);color:#fff;border-radius:999px;padding:13px 22px;font-size:12px;font-weight:700;letter-spacing:.04em;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:60}
+.live:hover{background:var(--wine)}
+.toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:13px 24px;font-size:12px;font-weight:600;transition:transform .3s ease;z-index:70}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.listing{grid-template-columns:1fr}.filters{position:static}.grid{grid-template-columns:repeat(2,1fr)}.designer-cols{columns:2}footer{grid-template-columns:1fr 1fr}.nav{padding:0 20px}.nav-left,.nav-right{gap:14px}.hero,.section,.listing{padding-left:20px;padding-right:20px}}
+</style>
+</head>
+<body>
+
+<div class="concept"><b>CCT380 IA Redesign — Concept Prototype</b> <span>by Hai Jiang · Not affiliated with SSENSE · Product data is illustrative demo content</span></div>
+
+<header>
+  <nav class="nav">
+    <div class="nav-left">
+      <a class="active" onclick="setGender('Women',this)">Womenswear</a>
+      <a onclick="setGender('Men',this)">Menswear</a>
+      <a href="#designers">Designers</a>
+      <a href="#listing">Everything Else</a>
+      <a class="sale" onclick="toggleSale(this)">Sale</a>
+      <a onclick="toast('Search is out of scope for this IA prototype')">Search</a>
+    </div>
+    <div class="logo">SSENSE</div>
+    <div class="nav-right">
+      <a onclick="toast('Language switcher — concept only')">English</a>
+      <a onclick="toast('Login — concept only')">Login</a>
+      <a onclick="toast(wishlist.size? wishlist.size+' item(s) in your wishlist':'Your wishlist is empty')">Wishlist</a>
+      <a id="bagLink" onclick="toast(bag? bag+' item(s) in your bag':'Your bag is empty')">Bag (0)</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-panel a">
+    <div class="kicker">Fall / Winter — New Season</div>
+    <h1>Find it<br>faster.</h1>
+    <p>A simplified category hierarchy, rebuilt from card-sorting evidence — fewer layers between you and the piece.</p>
+    <span><a class="cta" onclick="setGender('Women')">Shop Womenswear →</a></span>
+  </div>
+  <div class="hero-panel b">
+    <div class="kicker">Sale — Up to 60% Off</div>
+    <h1>Last<br>chance.</h1>
+    <p>Designer pieces at final prices, filterable by designer, colour, and size in one place.</p>
+    <span><a class="cta" onclick="toggleSale()">Shop Sale →</a></span>
+  </div>
+</section>
+<div class="hero-caption"><span>Editorial — Concept imagery</span><span>IA Redesign v2</span></div>
+
+<div class="section" id="listing">
+  <div class="section-head">
+    <h2 id="listingTitle">Womenswear</h2>
+    <span class="sub">One filter rail — categories, designer, colour, size</span>
+  </div>
+</div>
+
+<div class="listing">
+  <aside class="filters">
+    <div class="filter-group"><h3>Categories</h3><div id="catFilters"></div></div>
+    <div class="filter-group"><h3>Designer</h3><div id="desFilters"></div></div>
+    <div class="filter-group"><h3>Colours</h3><div class="swatches" id="colorFilters"></div></div>
+    <div class="filter-group"><h3>Size</h3><div class="sizes" id="sizeFilters"></div></div>
+  </aside>
+  <main>
+    <div class="toolbar">
+      <span class="result-count" id="resultCount"></span>
+      <div class="sort-wrap">Sort
+        <select id="sortSel" onchange="state.sort=this.value;render()">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="discount">Biggest Discount</option>
+        </select>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </main>
+</div>
+
+<div class="section" id="designers">
+  <div class="section-head">
+    <h2>Designers A–Z</h2>
+    <span class="sub">Complete index — every letter, no dead ends</span>
+  </div>
+</div>
+<div class="alpha-bar" id="alphaBar"></div>
+<div class="designer-cols" id="designerCols"></div>
+
+<div class="research">
+  <h3>Why this redesign — CCT380 research</h3>
+  <p>The original navigation buried products under excessive category layers. This concept flattens the hierarchy into one filter rail, adds a complete Designers A–Z index, and surfaces result counts and active filters so shoppers always know where they are.</p>
+  <div class="stats">
+    <div class="stat"><b>66.7%</b><span>confused by excessive categories (survey, n=9)</span></div>
+    <div class="stat"><b>2.89/5</b><span>original navigation rating</span></div>
+    <div class="stat"><b>n=5</b><span>card sorting</span></div>
+    <div class="stat"><b>n=3</b><span>interviews</span></div>
+    <div class="stat"><b>Tree</b><span>testing validated the new structure</span></div>
+  </div>
+</div>
+
+<footer>
+  <div><div class="logo-f">SSENSE</div><p>Concept prototype for a university information-architecture course. Not affiliated with SSENSE.</p></div>
+  <div><h5>Shop</h5><a onclick="setGender('Women')">Womenswear</a><a onclick="setGender('Men')">Menswear</a><a href="#designers">Designers</a><a onclick="toggleSale()">Sale</a></div>
+  <div><h5>About</h5><a href="#listing">The Redesign</a><a onclick="toast('Research summary is at the bottom of this page')">Research</a><a href="index.html">← Back to Portfolio</a></div>
+  <div><h5>Help</h5><a onclick="toast('Concept only')">Shipping</a><a onclick="toast('Concept only')">Returns</a><a onclick="toast('Concept only')">Contact</a></div>
+</footer>
+<div class="legal"><span>© Concept prototype by Hai Jiang — CCT380</span><span>Demo product data</span></div>
+
+<button class="live" onclick="toast('Live Assistance — concept only')">● Live Assistance</button>
+<div class="toast" id="toast"></div>
+
+<script>
+const PRODUCTS=[
+ {id:1,brand:"Acne Studios",name:"Relaxed Wool Coat",cat:"Coats",color:"Black",hex:"#1a1a1a",sizes:["XS","S","M","L"],price:980,was:1400,gender:"Women",glyph:"A"},
+ {id:2,brand:"Maison Margiela",name:"Tabi Leather Boots",cat:"Shoes",color:"Black",hex:"#1a1a1a",sizes:["37","38","39","40"],price:1120,was:null,gender:"Women",glyph:"M"},
+ {id:3,brand:"Jil Sander",name:"Structured Leather Tote",cat:"Bags",color:"Beige",hex:"#D8C7AE",sizes:["One Size"],price:1450,was:1850,gender:"Women",glyph:"J"},
+ {id:4,brand:"Lemaire",name:"Twisted Seam Trousers",cat:"Trousers",color:"Brown",hex:"#6B4A2F",sizes:["XS","S","M"],price:595,was:null,gender:"Women",glyph:"L"},
+ {id:5,brand:"Toteme",name:"Scarf Wool Jacket",cat:"Coats",color:"Grey",hex:"#9A9A98",sizes:["S","M","L"],price:890,was:1190,gender:"Women",glyph:"T"},
+ {id:6,brand:"Comme des Garçons",name:"Asymmetric Knit Sweater",cat:"Knitwear",color:"Red",hex:"#7A1226",sizes:["S","M"],price:720,was:null,gender:"Women",glyph:"C"},
+ {id:7,brand:"Issey Miyake",name:"Pleated Midi Dress",cat:"Dresses",color:"White",hex:"#EDEDE8",sizes:["XS","S","M"],price:835,was:1045,gender:"Women",glyph:"I"},
+ {id:8,brand:"Rick Owens",name:"Draped Jersey Top",cat:"Tops",color:"Black",hex:"#1a1a1a",sizes:["XS","S","M","L"],price:460,was:null,gender:"Women",glyph:"R"},
+ {id:9,brand:"Bottega Veneta",name:"Intrecciato Shoulder Bag",cat:"Bags",color:"Brown",hex:"#6B4A2F",sizes:["One Size"],price:2400,was:null,gender:"Women",glyph:"B"},
+ {id:10,brand:"Dries Van Noten",name:"Printed Silk Shirt",cat:"Tops",color:"Blue",hex:"#33526E",sizes:["S","M","L"],price:640,was:850,gender:"Women",glyph:"D"},
+ {id:11,brand:"Our Legacy",name:"Straight-Leg Jeans",cat:"Denim",color:"Blue",hex:"#33526E",sizes:["28","30","32","34"],price:420,was:null,gender:"Men",glyph:"O"},
+ {id:12,brand:"Acne Studios",name:"Logo Patch Hoodie",cat:"Knitwear",color:"Grey",hex:"#9A9A98",sizes:["S","M","L","XL"],price:380,was:480,gender:"Men",glyph:"A"},
+ {id:13,brand:"Maison Margiela",name:"Replica Sneakers",cat:"Shoes",color:"White",hex:"#EDEDE8",sizes:["41","42","43","44"],price:670,was:null,gender:"Men",glyph:"M"},
+ {id:14,brand:"Lemaire",name:"Wool Overshirt",cat:"Tops",color:"Brown",hex:"#6B4A2F",sizes:["S","M","L"],price:720,was:900,gender:"Men",glyph:"L"},
+ {id:15,brand:"Rick Owens",name:"Cargo Wide Trousers",cat:"Trousers",color:"Black",hex:"#1a1a1a",sizes:["30","32","34"],price:890,was:null,gender:"Men",glyph:"R"},
+ {id:16,brand:"Jil Sander",name:"Tailored Wool Blazer",cat:"Coats",color:"Black",hex:"#1a1a1a",sizes:["46","48","50"],price:1680,was:2100,gender:"Men",glyph:"J"},
+ {id:17,brand:"Comme des Garçons",name:"Heart Logo T-Shirt",cat:"Tops",color:"White",hex:"#EDEDE8",sizes:["S","M","L","XL"],price:210,was:null,gender:"Men",glyph:"C"},
+ {id:18,brand:"Toteme",name:"Straight Wool Trousers",cat:"Trousers",color:"Beige",hex:"#D8C7AE",sizes:["XS","S","M","L"],price:520,was:650,gender:"Women",glyph:"T"}
+];
+const DESIGNERS=["Acne Studios","Ami Paris","Balenciaga","Bottega Veneta","Burberry","Celine","Comme des Garçons","Dries Van Noten","Fear of God","Givenchy","Helmut Lang","Issey Miyake","Jacquemus","Jil Sander","Khaite","Lemaire","Loewe","Maison Margiela","Marni","Nike","Off-White","Our Legacy","Prada","Raf Simons","Rick Owens","Saint Laurent","Sacai","The Row","Toteme","Undercover","Valentino","Versace","Wales Bonner","Yohji Yamamoto","Zegna"];
+const state={gender:"Women",saleOnly:false,cats:new Set(),designers:new Set(),colors:new Set(),sizes:new Set(),sort:"featured"};
+const wishlist=new Set();let bag=0;
+const $=id=>document.getElementById(id);
+const money=n=>"$"+n.toLocaleString();
+
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+function setGender(g,el){state.gender=g;document.querySelectorAll(".nav-left a").forEach(a=>a.classList.remove("active"));if(el)el.classList.add("active");$("listingTitle").textContent=g==="Women"?"Womenswear":"Menswear";buildFilters();render();document.getElementById("listing").scrollIntoView({behavior:"smooth"})}
+function toggleSale(){state.saleOnly=!state.saleOnly;render();document.getElementById("listing").scrollIntoView({behavior:"smooth"});toast(state.saleOnly?"Showing sale pieces only":"Showing all pieces")}
+
+function buildFilters(){
+  const pool=PRODUCTS.filter(p=>p.gender===state.gender);
+  const cats=[...new Set(pool.map(p=>p.cat))].sort();
+  $("catFilters").innerHTML=cats.map(c=>`<label><input type="checkbox" ${state.cats.has(c)?"checked":""} onchange="toggleSet(state.cats,'${c}')"> ${c}<span class="count">${pool.filter(p=>p.cat===c).length}</span></label>`).join("");
+  const dess=[...new Set(pool.map(p=>p.brand))].sort();
+  $("desFilters").innerHTML=dess.map(d=>`<label><input type="checkbox" ${state.designers.has(d)?"checked":""} onchange="toggleSet(state.designers,'${d}')"> ${d}<span class="count">${pool.filter(p=>p.brand===d).length}</span></label>`).join("");
+  const cols=[...new Map(pool.map(p=>[p.color,p.hex])).entries()];
+  $("colorFilters").innerHTML=cols.map(([c,hex])=>`<button class="swatch ${state.colors.has(c)?"sel":""}" title="${c}" aria-label="${c}" style="background:${hex}" onclick="toggleSet(state.colors,'${c}');buildFilters()"></button>`).join("");
+  const sizes=[...new Set(pool.flatMap(p=>p.sizes))];
+  $("sizeFilters").innerHTML=sizes.map(s=>`<button class="size-btn ${state.sizes.has(s)?"sel":""}" onclick="toggleSet(state.sizes,'${s}');buildFilters()">${s}</button>`).join("");
+}
+function toggleSet(set,val){set.has(val)?set.delete(val):set.add(val);render()}
+function clearAll(){state.cats.clear();state.designers.clear();state.colors.clear();state.sizes.clear();state.saleOnly=false;buildFilters();render()}
+
+function filtered(){
+  let list=PRODUCTS.filter(p=>p.gender===state.gender);
+  if(state.saleOnly)list=list.filter(p=>p.was);
+  if(state.cats.size)list=list.filter(p=>state.cats.has(p.cat));
+  if(state.designers.size)list=list.filter(p=>state.designers.has(p.brand));
+  if(state.colors.size)list=list.filter(p=>state.colors.has(p.color));
+  if(state.sizes.size)list=list.filter(p=>p.sizes.some(s=>state.sizes.has(s)));
+  if(state.sort==="price-asc")list=[...list].sort((a,b)=>a.price-b.price);
+  if(state.sort==="price-desc")list=[...list].sort((a,b)=>b.price-a.price);
+  if(state.sort==="discount")list=[...list].sort((a,b)=>((b.was?1-b.price/b.was:0)-(a.was?1-a.price/a.was:0)));
+  return list;
+}
+function render(){
+  const list=filtered();
+  $("resultCount").innerHTML=`<b>${list.length}</b> ${list.length===1?"piece":"pieces"}${state.saleOnly?" · Sale only":""}`;
+  const chips=[];
+  if(state.saleOnly)chips.push(["Sale","sale"]);
+  state.cats.forEach(c=>chips.push([c,"cats"]));
+  state.designers.forEach(d=>chips.push([d,"designers"]));
+  state.colors.forEach(c=>chips.push([c,"colors"]));
+  state.sizes.forEach(s=>chips.push(["Size "+s,"sizes"]));
+  $("chips").innerHTML=chips.length?chips.map(([label,kind])=>`<span class="chip">${label}<button aria-label="Remove ${label}" onclick="removeChip('${kind}','${label.replace("Size ","")}')">×</button></span>`).join("")+`<button class="clear-all" onclick="clearAll()">Clear all</button>`:"";
+  $("grid").innerHTML=list.length?list.map(p=>`
+    <article class="card" onclick="toast('${p.brand} — ${p.name} · Product page is out of scope for this prototype')">
+      <div class="card-img">
+        ${p.was?`<span class="tag sale-tag">−${Math.round((1-p.price/p.was)*100)}%</span>`:`<span class="tag">New</span>`}
+        <button class="heart ${wishlist.has(p.id)?"on":""}" aria-label="Add to wishlist" onclick="event.stopPropagation();toggleWish(${p.id},this)">${wishlist.has(p.id)?"♥":"♡"}</button>
+        <span class="glyph">${p.glyph}</span>
+      </div>
+      <div class="card-info">
+        <div class="brand">${p.brand}</div>
+        <div class="pname">${p.name}</div>
+        <div class="price">${p.was?`<span class="now">${money(p.price)}</span><span class="was">${money(p.was)}</span>`:money(p.price)}</div>
+      </div>
+    </article>`).join("")
+  :`<div class="empty"><h3>No pieces match those filters</h3><p>Try removing a filter — the redesign never leaves you at a dead end.</p><br><button class="clear-all" onclick="clearAll()">Clear all filters</button></div>`;
+}
+function removeChip(kind,val){if(kind==="sale")state.saleOnly=false;else state[kind].delete(val);buildFilters();render()}
+function toggleWish(id,btn){wishlist.has(id)?wishlist.delete(id):wishlist.add(id);btn.classList.toggle("on",wishlist.has(id));btn.textContent=wishlist.has(id)?"♥":"♡";toast(wishlist.has(id)?"Added to wishlist":"Removed from wishlist")}
+
+/* designers A-Z */
+let alphaSel=null;
+function buildDesigners(){
+  const letters="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+  $("alphaBar").innerHTML=letters.map(l=>{
+    const has=DESIGNERS.some(d=>d[0]===l);
+    return `<button ${has?"":"disabled"} class="${alphaSel===l?"sel":""}" onclick="alphaFilter('${l}')">${l}</button>`;
+  }).join("")+(alphaSel?`<button class="clear-all" onclick="alphaFilter(null)">Show all</button>`:"");
+  const groups={};
+  DESIGNERS.filter(d=>!alphaSel||d[0]===alphaSel).forEach(d=>{(groups[d[0]]=groups[d[0]]||[]).push(d)});
+  $("designerCols").innerHTML=Object.keys(groups).sort().map(l=>`<h4>${l}</h4>`+groups[l].map(d=>`<a onclick="designerJump('${d}')">${d}</a>`).join("")).join("");
+}
+function alphaFilter(l){alphaSel=l;buildDesigners()}
+function designerJump(d){
+  const has=PRODUCTS.some(p=>p.brand===d);
+  if(!has){toast(d+" — no demo pieces in this prototype");return}
+  state.designers=new Set([d]);
+  const g=PRODUCTS.find(p=>p.brand===d).gender;
+  state.gender=g;$("listingTitle").textContent=g==="Women"?"Womenswear":"Menswear";
+  buildFilters();render();
+  document.getElementById("listing").scrollIntoView({behavior:"smooth"});
+  toast("Filtered to "+d);
+}
+buildFilters();render();buildDesigners();
+</script>
+</body>
+</html>
